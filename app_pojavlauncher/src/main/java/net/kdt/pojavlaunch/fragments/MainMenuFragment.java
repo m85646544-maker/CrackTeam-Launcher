@@ -51,6 +51,7 @@ public class MainMenuFragment extends Fragment {
         Button mDownloadModButton = view.findViewById(R.id.download_mod_button);
         Button mDownloadShaderButton = view.findViewById(R.id.download_shader_button);
         Button mSmartSettingsButton = view.findViewById(R.id.smart_settings_button);
+        Button mQuickSettingsButton = view.findViewById(R.id.quick_settings_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
 
@@ -81,6 +82,7 @@ public class MainMenuFragment extends Fragment {
                 Toast.makeText(requireContext(), "Akıllı Ayar kapatıldı; mevcut renderer korunuyor.", Toast.LENGTH_LONG).show();
             } else applySmartSettings();
         });
+        mQuickSettingsButton.setOnClickListener(v -> showQuickSettings());
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
 
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
@@ -129,9 +131,54 @@ public class MainMenuFragment extends Fragment {
         int usedRam = Math.max(0, totalRam - freeRam);
         int cores = Runtime.getRuntime().availableProcessors();
         String boost = LauncherPreferences.PREF_FPS_BOOST ? "ON" : "OFF";
+        GLInfoUtils.GLInfo gpu = GLInfoUtils.getGlInfo();
         deviceInfo.setText(String.format(Locale.US,
                 "RAM  %d/%d MB    •    CPU  %d çekirdek\n%s %s    •    FPS BOOST  %s",
                 usedRam, totalRam, cores, Build.MANUFACTURER, Build.MODEL, boost));
+        TextView ramMetric = root.findViewById(R.id.ram_metric_text);
+        TextView cpuMetric = root.findViewById(R.id.cpu_metric_text);
+        TextView gpuMetric = root.findViewById(R.id.gpu_metric_text);
+        TextView dashboardStatus = root.findViewById(R.id.dashboard_status_text);
+        if (ramMetric != null) ramMetric.setText(String.format(Locale.US, "RAM\n%d/%d MB", usedRam, totalRam));
+        if (cpuMetric != null) cpuMetric.setText(String.format(Locale.US, "CPU\n%d çekirdek", cores));
+        if (gpuMetric != null) gpuMetric.setText(String.format(Locale.US, "GPU\n%s", shortGpuName(gpu.renderer)));
+        if (dashboardStatus != null) dashboardStatus.setText(String.format(Locale.US,
+                "%s  •  %s  •  Java %s", getString(R.string.crackteam_dashboard_title),
+                rendererDisplayName(LauncherPreferences.PREF_RENDERER),
+                Tools.isValidString(LauncherPreferences.PREF_DEFAULT_RUNTIME) ? LauncherPreferences.PREF_DEFAULT_RUNTIME : "?") );
+    }
+
+    private String shortGpuName(String renderer) {
+        if (renderer == null || renderer.length() == 0) return "Bilinmiyor";
+        renderer = renderer.replace("ANGLE (", "").replace(")", "");
+        return renderer.length() > 16 ? renderer.substring(0, 16) + "…" : renderer;
+    }
+
+    private String rendererDisplayName(String renderer) {
+        if ("mobileglues".equals(renderer)) return "MobileGlues";
+        if ("opengles3_ltw".equals(renderer)) return "LTW";
+        if ("opengles2".equals(renderer)) return "Holy GL4ES";
+        if ("vulkan_zink".equals(renderer)) return "Zink/Mesa";
+        return getString(R.string.crackteam_renderer_unknown);
+    }
+
+    private void showQuickSettings() {
+        String[] labels = {"FPS Boost", "Sustained Performance", "Alternatif yüzey", "VSync"};
+        boolean[] checked = {LauncherPreferences.PREF_FPS_BOOST, LauncherPreferences.PREF_SUSTAINED_PERFORMANCE,
+                LauncherPreferences.PREF_USE_ALTERNATE_SURFACE, LauncherPreferences.PREF_FORCE_VSYNC};
+        new AlertDialog.Builder(requireContext()).setTitle(R.string.crackteam_quick_settings)
+                .setMultiChoiceItems(labels, checked, (dialog, which, isChecked) -> checked[which] = isChecked)
+                .setPositiveButton("Uygula", (dialog, which) -> {
+                    LauncherPreferences.PREF_FPS_BOOST = checked[0];
+                    LauncherPreferences.PREF_SUSTAINED_PERFORMANCE = checked[1];
+                    LauncherPreferences.PREF_USE_ALTERNATE_SURFACE = checked[2];
+                    LauncherPreferences.PREF_FORCE_VSYNC = checked[3];
+                    LauncherPreferences.DEFAULT_PREF.edit().putBoolean("fps_boost", checked[0])
+                            .putBoolean("sustainedPerformance", checked[1]).putBoolean("alternate_surface", checked[2])
+                            .putBoolean("force_vsync", checked[3]).apply();
+                    updateDeviceInfo(getView());
+                    Toast.makeText(requireContext(), "Performans ayarları uygulandı.", Toast.LENGTH_SHORT).show();
+                }).setNegativeButton(android.R.string.cancel, null).show();
     }
 
     private void applySmartSettings() {

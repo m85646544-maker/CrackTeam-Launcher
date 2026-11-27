@@ -6,6 +6,11 @@
     <string name="crackteam_eyebrow">CRACKTEAM • JAVA EDITION</string>
     <string name="crackteam_tagline">Minecraft senin. Kurallar senin.</string>
     <string name="crackteam_status_ready">FPS Boost hazır • Sürümünü seç ve oyna</string>
+    <string name="crackteam_dashboard_title">PERFORMANS KONTROL MERKEZİ</string>
+    <string name="crackteam_quick_settings">Hızlı Ayarlar</string>
+    <string name="crackteam_runtime_unknown">Runtime seçilmedi</string>
+    <string name="crackteam_renderer_unknown">Renderer bilinmiyor</string>
+    <string name="crackteam_profile_unknown">Aktif profil yok</string>
     <!-- Action bar part -->
     <!-- Languages list part -->
     <!-- Login strings -->

@@ -29,7 +29,7 @@
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				android:layout_margin="@dimen/_12sdp"
-				android:background="@drawable/background_card"
+					android:background="@drawable/background_hero"
 					android:orientation="vertical"
 					android:padding="@dimen/_16sdp"
 					app:layout_constraintTop_toTopOf="parent">
@@ -37,7 +37,13 @@
 					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/crackteam_eyebrow" android:textColor="@color/minebutton_color" android:textSize="@dimen/_10ssp" android:fontFamily="@font/noto_sans_bold" />
 				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CrackTeam Launcher" android:textColor="@color/primary_text" android:textSize="@dimen/_24ssp" android:fontFamily="@font/noto_sans_bold" />
 				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/crackteam_tagline" android:textColor="@color/secondary_text" android:textSize="@dimen/_12ssp" />
-				<TextView android:id="@+id/device_info_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp" android:textColor="@color/primary_text" android:textSize="@dimen/_10ssp" />
+					<TextView android:id="@+id/device_info_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_10sdp" android:textColor="@color/primary_text" android:textSize="@dimen/_10ssp" />
+					<TextView android:id="@+id/dashboard_status_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:text="@string/crackteam_dashboard_title" android:textColor="@color/minebutton_color" android:textSize="@dimen/_9ssp" android:fontFamily="@font/noto_sans_bold" />
+					<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="@dimen/_6sdp" android:weightSum="3">
+						<TextView android:id="@+id/ram_metric_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="@dimen/_3sdp" android:padding="@dimen/_6sdp" android:background="@drawable/background_metric" android:textColor="@color/primary_text" android:textSize="@dimen/_9ssp" />
+						<TextView android:id="@+id/cpu_metric_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="@dimen/_3sdp" android:padding="@dimen/_6sdp" android:background="@drawable/background_metric" android:textColor="@color/primary_text" android:textSize="@dimen/_9ssp" />
+						<TextView android:id="@+id/gpu_metric_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/_3sdp" android:padding="@dimen/_6sdp" android:background="@drawable/background_metric" android:textColor="@color/primary_text" android:textSize="@dimen/_9ssp" />
+					</LinearLayout>
 			</LinearLayout>
 			<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/news_button"
@@ -104,13 +110,20 @@
 						android:text="@string/crackteam_smart_settings"
 						app:layout_constraintTop_toBottomOf="@id/download_shader_button" />
 
+					<com.kdt.mcgui.LauncherMenuButton
+						android:id="@+id/quick_settings_button"
+						style="@style/LauncherMenuButton.Universal"
+						android:layout_width="match_parent"
+						android:text="@string/crackteam_quick_settings"
+						app:layout_constraintTop_toBottomOf="@id/smart_settings_button" />
+
 				<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/share_logs_button"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="match_parent"
 				android:drawableStart="@android:drawable/ic_menu_share"
 				android:text="@string/main_share_logs"
-						app:layout_constraintTop_toBottomOf="@id/smart_settings_button" />
+						app:layout_constraintTop_toBottomOf="@id/quick_settings_button" />
 
 			<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/open_files_button"
